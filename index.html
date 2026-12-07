@@ -39,6 +39,7 @@
   <!-- Critical CSS - Load synchronously -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/compare.css">
   
   <!-- Non-critical CSS - Load asynchronously -->
   <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -207,6 +208,59 @@
       </div>
     </div>
   </section>
+
+<!-- Teaser -->
+<section class="section" id="compare">
+  <div class="container is-max-desktop">
+    <div class="compare-controls">
+      <div class="compare-group" data-key="scene" role="group" aria-label="Scene">
+        <span>Scene</span>
+        <button type="button" class="button is-small is-rounded" data-value="scene1">1</button>
+        <button type="button" class="button is-small is-rounded" data-value="scene2">2</button>
+      </div>
+      <div class="compare-group" data-key="left" role="group" aria-label="Left">
+        <span>Left</span>
+        <button type="button" class="button is-small is-rounded" data-value="gt">GT</button>
+        <button type="button" class="button is-small is-rounded" data-value="ours">Ours</button>
+        <button type="button" class="button is-small is-rounded" data-value="vtm">VTM11</button>
+        <button type="button" class="button is-small is-rounded" data-value="jin">Jin et al.</button>
+      </div>
+      <div class="compare-group" data-key="right" role="group" aria-label="Right">
+        <span>Right</span>
+        <button type="button" class="button is-small is-rounded" data-value="gt">GT</button>
+        <button type="button" class="button is-small is-rounded" data-value="ours">Ours</button>
+        <button type="button" class="button is-small is-rounded" data-value="vtm">VTM11</button>
+        <button type="button" class="button is-small is-rounded" data-value="jin">Jin et al.</button>
+      </div>
+    </div>
+    <div class="compare-panels">
+      <div class="compare-panel">
+        <div class="compare-view" data-domain="lenslet">
+          <img class="compare-right" src="static/images/compare/scene1_lenslet_ours.png" alt="Ours, lenslet domain">
+          <img class="compare-left" src="static/images/compare/scene1_lenslet_gt.png" alt="Ground truth, lenslet domain">
+          <span class="compare-line"></span>
+          <span class="compare-label is-left">Ground truth</span>
+          <span class="compare-label is-right">Ours</span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Lenslet domain comparison slider">
+        </div>
+        <p><strong>Lenslet domain</strong></p>
+      </div>
+      <div class="compare-panel">
+        <div class="compare-view" data-domain="multiview">
+          <img class="compare-right" src="static/images/compare/scene1_multiview_ours.png" alt="Ours, multiview domain">
+          <img class="compare-left" src="static/images/compare/scene1_multiview_gt.png" alt="Ground truth, multiview domain">
+          <span class="compare-line"></span>
+          <span class="compare-label is-left">Ground truth</span>
+          <span class="compare-label is-right">Ours</span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Multiview domain comparison slider">
+        </div>
+        <p><strong>Multiview domain</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="static/js/compare.js"></script>
+<!-- End teaser -->
 
 <!-- Paper abstract -->
 <section class="section hero is-light">
