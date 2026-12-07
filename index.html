@@ -195,21 +195,9 @@
                 </a>
               </span>
               <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Supplementary (Coming Soon)</span>
-                </a>
-              </span>
-              <span class="link-block">
                 <a href="https://dipot.ulb.ac.be/dspace/bitstream/2013/408250/3/poster_MIST.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fas fa-file-pdf"></i></span>
                   <span>Poster</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fab fa-github"></i></span>
-                  <span>Code (Coming Soon)</span>
                 </a>
               </span>
               </div>
@@ -234,6 +222,108 @@
   </div>
 </section>
 <!-- End paper abstract -->
+
+<!-- Introduction -->
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Introduction</h2>
+    <p class="has-text-justified">The goal is video compression for plenoptic cameras. Current standards degrade the structure of the micro-images, which is the most important information in plenoptic imaging. MIST permutes the pixels of the video to form pinhole-like frames, and transmits that video together with a disparity map. The lenslet video is recovered with the inverse transformation and the disparity map.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/lenslet_vs_subaperture.jpg" alt="A raw plenoptic frame and the corresponding subaperture view" style="width: 100%; max-width: 720px">
+      <figcaption>Plenoptic (lenslet) video, left, and subaperture video, right. Quality is measured with PSNR on both.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Method -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+
+    <h3 class="title is-4">Pipeline</h3>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/pipeline.png" alt="Encoder and decoder pipeline: shuffling, filtering, bitstream, decoding and inverse shuffling" style="width: 100%" loading="lazy">
+      <figcaption>The bitstream carries the micro-image array parameters, the video, the disparity map and the luminance decay.</figcaption>
+    </figure>
+
+    <h3 class="title is-4">Disparity estimation</h3>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/disparity.png" alt="Edge detection, disparity cost computation and disparity optimization" style="width: 100%; max-width: 800px" loading="lazy">
+    </figure>
+
+    <h3 class="title is-4">Micro-image shuffling</h3>
+    <p class="has-text-justified">Lenslet video comes in micro-image array format. Scaling and blending the micro-images as a function of disparity gives a pinhole image (subaperture view). Instead, we permute the pixels: they are sorted along vertical and horizontal target coordinates until convergence. The result forms a pinhole-like video. A noise pattern remains, due to luminance decay at the borders of the micro-images.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/sorting.png" alt="Projection of pixels to their ideal positions, followed by vertical and horizontal sorting" style="width: 100%; max-width: 720px" loading="lazy">
+    </figure>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/pseudo_video.jpg" alt="Micro-images progressively reordered into a pinhole-like frame" style="width: 100%; max-width: 720px" loading="lazy">
+    </figure>
+
+    <h3 class="title is-4">Border filtering</h3>
+    <div class="columns">
+      <div class="column has-text-centered">
+        <p><strong>Encoder side (after shuffling)</strong><br>Border pixels are filtered using the colors of neighboring pixels.</p>
+        <img src="static/images/poster/filter_encoder.jpg" alt="Shuffled frame before and after border filtering" style="width: 100%" loading="lazy">
+        <p><em>c</em> = <em>v</em><sub>0</sub><em>c</em><sub>0</sub> + (1 − <em>v</em><sub>0</sub>) (Σ<sub>i</sub> <em>v<sub>i</sub>w<sub>i</sub>c<sub>i</sub></em>) / (Σ<sub>i</sub> <em>v<sub>i</sub>w<sub>i</sub></em>)</p>
+      </div>
+      <div class="column has-text-centered">
+        <p><strong>Decoder side (after inverse shuffling)</strong><br>Border pixels are filtered using transmitted gains, a function of luminance <em>l</em> and distance <em>d</em> from the micro-lens center.</p>
+        <img src="static/images/poster/filter_decoder.jpg" alt="Recovered lenslet frame before and after applying the gains" style="width: 100%" loading="lazy">
+        <p><em>g</em> = <em>l</em><sub>0</sub> / <em>l</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <p class="has-text-justified">Evaluation follows the MPEG Lenslet Video Coding (LVC) Call for Proposals: 9 video datasets, with VTM11.0 as anchor. In the plots, the proposed method is in orange, the anchor in blue and Jin et al. [3] in green.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/datasets.jpg" alt="The nine video datasets" style="width: 100%; max-width: 480px" loading="lazy">
+    </figure>
+
+    <h3 class="title is-4">Visual comparison</h3>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/visual_1.jpg" alt="Lenslet crops and subaperture views: ground truth, VTM11, Jin et al. and proposed" style="width: 100%; max-width: 800px" loading="lazy">
+    </figure>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/visual_2.jpg" alt="Second comparison: ground truth, VTM11, Jin et al. and proposed" style="width: 100%" loading="lazy">
+    </figure>
+
+    <h3 class="title is-4">Subjective quality (MOS)</h3>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/mos.png" alt="Mean opinion score against bitrate for five sequences" style="width: 100%; max-width: 800px" loading="lazy">
+      <figcaption>Results of the subjective tests [5].</figcaption>
+    </figure>
+
+    <h3 class="title is-4">Multiview PSNR</h3>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/rd_multiview.png" alt="Multiview PSNR against bitrate for nine sequences" style="width: 100%" loading="lazy">
+      <figcaption>PSNR over the converted frames, using RLC [4].</figcaption>
+    </figure>
+
+    <h3 class="title is-4">Lenslet PSNR</h3>
+    <figure class="has-text-centered">
+      <img src="static/images/poster/rd_lenslet.png" alt="Lenslet PSNR against bitrate for nine sequences" style="width: 100%" loading="lazy">
+      <figcaption>PSNR over the entire lenslet frame.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- References -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">References</h2>
+    <p>[1] D. Bonatto et al., “Multiview from Micro-Lens Image of Multi-Focused Plenoptic Camera”, International Conference on 3D Immersion, 2021. <a href="https://doi.org/10.1109/IC3D53758.2021.9687243" target="_blank">doi</a><br>
+    [2] B. Bross, J. Chen, J.-R. Ohm, G. J. Sullivan and Y.-K. Wang, “Developments in International Video Coding Standardization After AVC, With an Overview of Versatile Video Coding (VVC)”, Proceedings of the IEEE, vol. 109, no. 9, 2021. <a href="https://doi.org/10.1109/JPROC.2020.3043399" target="_blank">doi</a><br>
+    [3] X. Jin et al., “Advancements in Lenslet Video Coding: Insights from MPEG LVC”, IEEE VCIP, 2024.<br>
+    [4] Z. Tan, R. Zhao and X. Jin, “Multi-view Rendering for Plenoptic 2.0 Videos with Multi-reference Patch Size Estimation”, IEEE VCIP, 2024.<br>
+    [5] M. Wien, V. Baroncini and L. Shkurti, “CfP for LVC: Results of subjective test [M73437]”, ISO/IEC JTC1/SC29/WG04, 2025.</p>
+  </div>
+</section>
 
 <!-- Acknowledgments -->
 <section class="section" id="Acknowledgments">
