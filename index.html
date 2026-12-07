@@ -281,11 +281,17 @@
 <section class="section">
   <div class="container is-max-desktop content">
     <h2 class="title is-3 has-text-centered">Introduction</h2>
-    <p class="has-text-justified">The goal is video compression for plenoptic cameras. Current standards degrade the structure of the micro-images, which is the most important information in plenoptic imaging. MIST permutes the pixels of the video to form pinhole-like frames, and transmits that video together with a disparity map. The lenslet video is recovered with the inverse transformation and the disparity map.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/poster/lenslet_vs_subaperture.jpg" alt="A raw plenoptic frame and the corresponding subaperture view" style="width: 100%; max-width: 580px">
-      <figcaption>Plenoptic (lenslet) video, left, and subaperture video, right. Quality is measured with PSNR on both.</figcaption>
-    </figure>
+    <div class="columns is-vcentered">
+      <div class="column">
+        <p class="has-text-justified">The goal is video compression for plenoptic cameras. Current standards degrade the structure of the micro-images, which is the most important information in plenoptic imaging. MIST permutes the pixels of the video to form pinhole-like frames, and transmits that video together with a disparity map. The lenslet video is recovered with the inverse transformation and the disparity map.</p>
+      </div>
+      <div class="column is-5">
+        <figure class="has-text-centered" style="margin: 0">
+          <img src="static/images/poster/lenslet_vs_subaperture.jpg" alt="A raw plenoptic frame and the corresponding subaperture view" style="width: 100%; max-width: 360px">
+          <figcaption>Plenoptic (lenslet) video, left, and subaperture video, right. Quality is measured with PSNR on both.</figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
